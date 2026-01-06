@@ -4,7 +4,7 @@
 <!-- Head Image / Teaser   -->
 <!-- ===================== -->
 <p align="center">
-  <img src="figure/top.pdf" alt="TeMuDance teaser" width="900"/>
+  <img src="figure/top.png" alt="TeMuDance teaser" width="900"/>
 </p>
 
 <div align="center">
