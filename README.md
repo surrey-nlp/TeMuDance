@@ -1,4 +1,4 @@
-# TeMuDance
+# TeMuDance: Zero-Shot Textual Control for Music-Driven Dance Generation
 
 <!-- ===================== -->
 <!-- Head Image / Teaser   -->
