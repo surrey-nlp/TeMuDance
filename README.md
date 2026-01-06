@@ -3,16 +3,17 @@
 <!-- ===================== -->
 <!-- Head Image / Teaser   -->
 <!-- ===================== -->
-<p align="center">
-  <img src="figure/top.png" alt="TeMuDance teaser" width="900"/>
+<p>
+  <img src="figure/top.png" alt="TeMuDance teaser" width="430"/>
 </p>
 
-<div align="center">
-<a href=''><img src='https://img.shields.io/badge/Project-Page-Green'></a> 
+<div >
+<a href='https://temudance.github.io/TeMuDance/'><img src='https://img.shields.io/badge/Project-Page-Green'></a> 
 </div>
 
-<p align="center">
-  <strong>TeMuDance</strong>: Joint Music–Text Conditioned 3D Dance Generation
+
+<p>
+  Achieving high-fidelity 3D dance generation that simultaneously aligns with musical rhythms and adheres to textual instructions presents a significant challenge in multimodal synthesis. To address this gap, we introduce a joint music–text conditioned framework that produces sequences that are both rhythmically aligned and semantically controllable. <strong>More extensive visualizations and quantitative analyses are available on our project page.</strong>
 </p>
 
 ---
@@ -54,7 +55,6 @@ It supports a training pipeline with:
 git clone https://github.com/XinranLiu7715/TeMuDance.git
 cd TeMuDance
 
-pip install -r requirements.txt
 ```
 
 If you plan to use multi-GPU training, configure Accelerate once:
@@ -64,8 +64,6 @@ accelerate config
 ```
 
 ---
-
-If you plan to use multi-GPU training, configure Accelerate once:
 
 ## Data Preparation
 
@@ -103,7 +101,7 @@ TeMuDance/
 
 We reprocess HumanML3D motions to match the **52-joint** setting used in this project.
 
-- Status: **To be released soon**
+- Status: **Preprocessing code will be released soon**
 - Output: HumanML3D motions aligned to the 52-joint joint ordering used by TeMuDance
 
 ---
