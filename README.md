@@ -9,6 +9,7 @@
 
 <div >
 <a href='https://temudance.github.io/TeMuDance/'><img src='https://img.shields.io/badge/Project-Page-Green'></a> 
+<a href='https://arxiv.org/abs/2604.17005'><img src='https://img.shields.io/badge/arXiv-Paper-b31b1b'></a> 
 </div>
 
 
@@ -140,4 +141,16 @@ Notes:
 
 ---
 
+## Citation
+
+If you find this work useful for your research, please consider citing:
+
+```bibtex
+@article{liu2026temudance,
+  title={TeMuDance: Contrastive Alignment-Based Textual Control for Music-Driven Dance Generation},
+  author={Liu, Xinran and Kanojia, Diptesh and Wang, Wenwu and Feng, Zhenhua},
+  journal={arXiv preprint arXiv:2604.17005},
+  year={2026}
+}
+```
 
