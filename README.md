@@ -8,7 +8,7 @@
 </p>
 
 <div >
-<a href='https://temudance.github.io/TeMuDance/'><img src='https://img.shields.io/badge/Project-Page-Green'></a> 
+<a href='https://xinranliu7715.github.io/temudance-page/'><img src='https://img.shields.io/badge/Project-Page-Green'></a> 
 <a href='https://arxiv.org/abs/2604.17005'><img src='https://img.shields.io/badge/arXiv-Paper-b31b1b'></a> 
 </div>
 
