@@ -1,0 +1,12 @@
+torch==2.8.0
+numpy==1.23.5
+einops==0.8.1
+transformers==4.51.3
+tqdm>=4.60
+smplx==0.1.28
+# The HumanML3D checkout provides human_body_prior for the original SMPL-H exporter.
+# Install PyTorch3D for motion conversion and the optional joint decoder.
+# Optional input builder for WAV files
+wav2clip==0.1.0
+librosa==0.11.0
+resampy==0.4.3

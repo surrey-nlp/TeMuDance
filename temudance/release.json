@@ -1,0 +1,45 @@
+{
+  "architecture": "TeMuDance",
+  "checkpoints": {
+    "music": {
+      "filename": "Music.pt",
+      "sha256": "cb54d04b1cd0f58b6f109f6f74f9acf5017b89df8d0e2bf7a0366b9115a2543c",
+      "source_sha256": "b222f0d8e13b824e6f912fa57736d5d36673206ec2c2c9a8e9874b577ec904ea",
+      "bytes": 211541887,
+      "training_step_or_epoch": 1300,
+      "tensors": 447,
+      "url": "https://drive.google.com/open?id=1J-pyrZtXQJeiSKpNtUxR4LzhQtchWDJ_"
+    },
+    "alignment": {
+      "filename": "Alignment.pt",
+      "sha256": "34cd86908559f0c8ff99a6e1fe1b436fdb4e6acfa56c4d552ab9c3561a5a07fb",
+      "source_sha256": "1298e6bd3c5e7d00dc2fdda411b8c0be1cdcb9c1adfb4bdbdd9f377273163b99",
+      "bytes": 400380763,
+      "training_step_or_epoch": 5500,
+      "tensors": 476,
+      "url": "https://drive.google.com/open?id=1yDYkl70v3JOwpFiyDruuWUt0-0gEFcj1"
+    },
+    "controlnet": {
+      "filename": "Controlnet.pt",
+      "sha256": "67c3a781abe51d639fead391b36c24900a055db32eb480600a18df2ab592da25",
+      "source_sha256": "2594163343d7a63dc926cf453ade0158ee1deee0821e69802647b4ca57fe3113",
+      "bytes": 159867737,
+      "training_step_or_epoch": 2750,
+      "tensors": 288,
+      "url": "https://drive.google.com/open?id=1buAdiIj2Cn-2J9CGGLKJNHUfWwbzRxfW"
+    }
+  },
+  "alignment_model": {
+    "latent_dim": 512,
+    "projection_dim": 256,
+    "ff_size": 1024,
+    "num_heads": 8,
+    "text_layers": 2,
+    "dropout": 0.1,
+    "temperature": 0.07,
+    "text_model": "distilbert/distilbert-base-uncased",
+    "text_max_length": 67,
+    "local_files_only": false
+  },
+  "bank_training_sha256": "23067913f7dbe0c7c69f4c0d646d7fe98c4a9537ea3c652e77f306634b3d7021"
+}
