@@ -1,6 +1,6 @@
 # TeMuDance
 
-[Project page and videos](https://xinranliu7715.github.io/temudance-page/) · [Paper](https://arxiv.org/abs/2604.17005)
+[Project page and videos](https://xinranliu7715.github.io/temudance-page/) · [Paper (ACM MM 2026)](https://doi.org/10.1145/3767308.3835954)
 
 TeMuDance generates 3D dance from music. Add a text prompt to guide the dancer’s actions.
 
@@ -53,10 +53,13 @@ Train the alignment encoder and the music backbone independently. The Motion Ban
 ## Citation
 
 ```bibtex
-@article{liu2026temudance,
-  title={TeMuDance: Contrastive Alignment-Based Textual Control for Music-Driven Dance Generation},
+@inproceedings{liu2026temudance,
+  title={{TeMuDance}: Contrastive Alignment-Based Textual Control for Music-Driven Dance Generation},
   author={Liu, Xinran and Kanojia, Diptesh and Wang, Wenwu and Feng, Zhenhua},
-  journal={arXiv preprint arXiv:2604.17005},
-  year={2026}
+  booktitle={Proceedings of the 34th ACM International Conference on Multimedia},
+  year={2026},
+  pages={6718--6727},
+  publisher={Association for Computing Machinery},
+  doi={10.1145/3767308.3835954}
 }
 ```
