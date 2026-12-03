@@ -171,6 +171,7 @@ cython_debug/
 #.idea/
 
 # Downloaded TeMuDance weights and locally generated data
-/checkpoints/*.pt
+/checkpoints/
+/runs/
 /prepared/
 /outputs/

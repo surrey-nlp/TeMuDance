@@ -1,8 +1,24 @@
+"""Train TeMuDance. The alignment, music and control subcommands use the released models."""
+import sys
+
+if __name__ == "__main__" and sys.argv[1:2] in (["-h"], ["--help"]):
+    print("Usage: python train_seq.py {alignment,music,control} [options]\n"
+          "Run a stage with --help to see its options. See TRAINING.md for the complete pipeline.\n"
+          "Use --legacy-help for the original training options.")
+    raise SystemExit
+if __name__ == "__main__" and sys.argv[1:2] == ["--legacy-help"]:
+    sys.argv[1] = "--help"
+
+if __name__ == "__main__" and sys.argv[1:2] in (["alignment"], ["music"], ["control"]):
+    from importlib import import_module
+    stage = sys.argv.pop(1)
+    import_module(f"dance_pipeline.training.{stage}").main()
+    raise SystemExit
+
 import multiprocessing
 from functools import partial
 from pathlib import Path
 from args import FineDance_parse_train_opt, save_arguments_to_yaml
-import sys
 
 import torch
 import torch.nn.functional as F

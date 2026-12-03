@@ -1,19 +1,20 @@
-# python -m model.build_pseudo_bank --finetune --contrastive
-# build_motion2motion_top1.py  (CSLS + 随机样本导出版)
-# -*- coding: utf-8 -*-
-"""
-Bank 构建 (FD↔HML Top-1, 支持 CSLS) + 阈值筛选 + 随机导出 100 对 (dance→action) 原始 motion 与清单
+"""Build the bidirectional Motion Bank or inspect a match with the lookup subcommand."""
+if __name__ == "__main__":
+    import sys
 
-新增功能：
-  - 在通过阈值 (CSLS>0.01) 的 FD→HML 配对中，随机抽取最多 100 对
-  - 二次遍历数据集，仅对抽中的名字抓取“原始输入的 motion”（未归一化、未投影），保存为 .npy
-  - 生成 sampled_pairs.tsv，记录 (idx, fd_name, hml_name, sim, hml_text, fd_npy, hml_npy)
+    if sys.argv[1:2] == ["lookup"]:
+        from dance_pipeline.training.lookup import main
+        sys.argv.pop(1)
+        main()
+        raise SystemExit
+    if not any(flag in sys.argv[1:] for flag in ("--legacy", "--finetune", "--contrastive")):
+        from dance_pipeline.training.motion_bank import main
+        main()
+        raise SystemExit
+    if "--legacy" in sys.argv:
+        sys.argv.remove("--legacy")
 
-保持：
-  - 与 contrastive_eval.py 一致的 motion↔motion 相似度构建（L2 后 Cos / CSLS）
-  - 兼容你之前保存的 bank 字段（pairs_fd2hml / pairs_hml2fd / map 等）
-"""
-
+# Original checkpoint and cache interface for existing training scripts.
 import os
 import random
 import multiprocessing

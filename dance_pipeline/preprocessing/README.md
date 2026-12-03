@@ -16,7 +16,7 @@ SMPLX=assets/smplx/SMPLX_NEUTRAL.npz
 ## 1. Export the 52-joint clips
 
 ```bash
-PYTHONPATH="$HML${PYTHONPATH:+:$PYTHONPATH}" python -m temudance.preprocessing.raw_pose_processing \
+PYTHONPATH="$HML${PYTHONPATH:+:$PYTHONPATH}" python -m dance_pipeline.preprocessing.raw_pose_processing \
   --humanml-root "$HML" --amass "$AMASS" --body-models "$MODELS" \
   --output prepared/HumanML3D_52/joints
 ```
@@ -26,7 +26,7 @@ The exporter applies the original HumanML3D index and the collection trims from 
 ## 2. Convert to model inputs
 
 ```bash
-python -m temudance.preprocessing.motion_representation_319 \
+python -m dance_pipeline.preprocessing.motion_representation_319 \
   --src_dir prepared/HumanML3D_52/joints --smplx_path "$SMPLX" \
   --out_dir "$HML/motion319"
 ```
@@ -38,7 +38,7 @@ The converter reads the trusted dictionaries produced in step 1. It writes each 
 The alignment preprocessing script recovers elapsed time from the individual AMASS capture rate and the original sampling stride. For recordings where the effective rate differs from 20 fps, this changes the frame count and the placement of timed captions. To reproduce the alignment training inputs directly from AMASS, use this command with the original HumanML3D joints for its length checks.
 
 ```bash
-python -m temudance.preprocessing.humanml \
+python -m dance_pipeline.preprocessing.humanml \
   --index "$HML/index.csv" --amass "$AMASS" --smplx "$SMPLX" \
   --canonical-joints "$HML/HumanML3D/joints" --output prepared/alignment/hml_motion
 ```

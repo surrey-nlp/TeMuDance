@@ -8,7 +8,7 @@ import torch
 
 from .conditions import encode_conditions
 from .music_ddim import GaussianDiffusion
-from .runtime import load_control, load_music
+from .runtime import RELEASE, load_control, load_music
 from .sampling import DiffusionSchedule, sample
 
 
@@ -16,6 +16,7 @@ from .sampling import DiffusionSchedule, sample
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--weights", type=Path, default=Path("checkpoints"))
+    p.add_argument("--trained", action="store_true", help="Read trained.json from an exported local training run")
     p.add_argument("--music-pool", type=Path, required=True)
     p.add_argument("--index", type=int, default=0)
     p.add_argument("--seed", type=int, default=1234)
@@ -27,6 +28,7 @@ def main():
     p.add_argument("--device", default="cpu")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
+    manifest = json.loads((args.weights / "trained.json").read_text()) if args.trained else RELEASE
     if args.output.exists():
         p.error(f"Output already exists: {args.output}")
     if args.text is None:
@@ -52,12 +54,12 @@ def main():
     if not torch.isfinite(music).all() or not torch.isfinite(genre).all():
         p.error("Music or genre features contain nonfinite values")
     if args.text is None:
-        sampler = GaussianDiffusion(load_music(args.weights, args.device)).to(args.device).eval()
+        sampler = GaussianDiffusion(load_music(args.weights, args.device, manifest)).to(args.device).eval()
         torch.manual_seed(args.seed)
         motion = sampler.ddim_sample((1, 120, 319), None, music, genre)
         guidance, eta = 2.7, 1
     else:
-        model, encoder = load_control(args.weights, args.device, args.text_model)
+        model, encoder = load_control(args.weights, args.device, args.text_model, manifest)
         fade = 4 if args.end - args.start < 120 else 0
         condition = encode_conditions(encoder, [[dict(text=args.text, start=args.start, end=args.end, fade=fade)]])
         motion = sample(model, DiffusionSchedule().to(args.device), music, genre, condition,
