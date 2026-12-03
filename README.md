@@ -25,15 +25,13 @@ python -m pip install -r dance_pipeline/requirements.txt
 python -m dance_pipeline.preprocessing.music_wav --wav clip.wav --output prepared/clip.npz
 ```
 
-Generate a dance from music alone, then use the same music and seed to ask the dancer to jump.
+Generate a dance from music alone, then guide the dancer to jump using the same music.
 
 ```bash
-python -m dance_pipeline.generate --music-pool prepared/clip.npz \
-  --seed 1234 --output outputs/music.npz
+python -m dance_pipeline.generate --music-pool prepared/clip.npz --output outputs/music.npz
 
 python -m dance_pipeline.generate --music-pool prepared/clip.npz \
-  --text "A person jumps up high." \
-  --seed 1234 --output outputs/jump.npz
+  --text "A person jumps up high." --output outputs/jump.npz
 ```
 
 The prompt applies to the whole clip by default. To guide part of the dance, pass `--start` and `--end` as zero-based frame indices (end exclusive). Add `--device cuda` to run on a GPU.

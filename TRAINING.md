@@ -47,7 +47,7 @@ For one GPU, use `python train_seq.py alignment` with the same arguments. To res
 
 ## Train or reuse the music backbone
 
-Skip this command to use the downloaded `Music.pt`. To train the original music model, use the FineDance cross-genre split, its CLIP genre embeddings and the Adan optimizer. The generation checkpoint stores the exponential moving average at epoch 1300. The archived configuration does not specify the original random seed. Training again can yield different weights.
+Skip this command to use the downloaded `Music.pt`. To train the original music model, use the FineDance cross-genre split, its CLIP genre embeddings and the Adan optimizer. The generation checkpoint stores the exponential moving average at epoch 1300. Training again can yield different weights.
 
 ```bash
 python train_seq.py music --dataset "$DATA" --genre "$GENRE" --skeleton "$SKELETON" \
